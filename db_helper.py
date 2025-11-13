@@ -1,11 +1,18 @@
 import mysql.connector
 global cnx
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+db_user = os.getenv("DB_USER")
+db_pass = os.getenv("DB_PASS")
+db_name = os.getenv("DB_NAME")
 
 cnx = mysql.connector.connect(
-    host="localhost",
-    user="root",
+    host=db_user,
+    user=db_pass,
     password="root",
-    database="pandeyji_eatery"
+    database=db_name
 )
 
 # Function to call the MySQL stored procedure and insert an order item
@@ -101,4 +108,5 @@ def get_order_status(order_id):
     if result:
         return result[0]
     else:
+
         return None
